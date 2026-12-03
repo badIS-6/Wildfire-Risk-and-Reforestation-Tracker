@@ -1,5 +1,5 @@
 <p align="center">
-  <img width="500" height="430" alt="Wildfire" src="https://github.com/user-attachments/assets/9b28420d-5fc4-4115-970f-a9ff723e3cf4" />
+  <img width="500" height="409" src="https://github.com/user-attachments/assets/940a54b1-9493-44da-8601-958685286107" />
 </p>
 
 # Wildfire Risk & Reforestation Tracker
@@ -70,30 +70,42 @@ WildfireTracker/
 
 1- **User Input:** Log in user credentials and enter Tunisia (TUN) as target country.
 
-2- **Climate Update:** Edit daily climate metrics for a region (i.e. Jendouba → 42°C, 15% humidity, 9.0 dryness).
+2- **Climate Update:** Edit daily climate metrics for a region (i.e., Jendouba → 42°C, 15% humidity, 9.0 dryness).
 
-3- **Reforestation:** Convert a burned region into a ReforestationZone by choosing a survived tree species (i.e. Pine).
+3- **Reforestation:** Convert a burned region into a ReforestationZone by choosing a survived tree species (i.e., Pine).
 
-4- **PDF & CSV Export:** Generate the 2-page visual PDF report (risk cartogram, 2002–2025 trend chart, land-cover breakdown, alert table) and a data summary.
+4- **PDF & CSV Export:** Generate the 2-page visual PDF report and a data summary.
 
-## Data Challenges & Limitations
+## Example Report:
+**Example Target Country:** USA 
 
-* **Large Dataset & Skew:** Streaming `1,039,680` rows requires country-level filtering and aggregation by `gid_1`; roughly `76.99%` of rows have zero burned area while severe fire events create heavy right-skew, addressed via logarithmic intensity scaling.
+One PDF report includes:
+
+- a risk cartogram
+- 2002–2025 trend chart
+- land-cover breakdown
+- alert table
+
+<img width="682" height="967" alt="image" src="https://github.com/user-attachments/assets/4b569070-82a1-4e8e-bb3a-afc980f98cda" />
+<img width="682" height="967" alt="image" src="https://github.com/user-attachments/assets/fc0fbb62-69ef-4ef7-ad99-bf848d8eb776" />
+
+## Example Data Summary:
+<img width="755" height="731" alt="image" src="https://github.com/user-attachments/assets/818d5774-72fa-4334-972e-65c572a272b5" />
 
 
-* **No Vector Polygons:** The CSV contains administrative names and codes without GeoJSON or Shapefile geometries, so spatial visualization is rendered as a risk cartogram grid rather than true geographic boundaries.
+## Challenges
+- **Large Dataset & Skew:** Streaming `1,039,680` rows requires country-level filtering and aggregation by `gid_1`; roughly `76.99%` of rows have zero burned area while severe fire events create heavy right-skew, addressed via logarithmic intensity scaling.
 
+- **No Vector Polygons:** The CSV contains administrative names and codes without GeoJSON or Shapefile geometries, so spatial visualization is rendered as a risk cartogram grid rather than true geographic boundaries.
 
-* **Manual Climate Input:** Daily climate parameters are entered interactively rather than retrieved from a live meteorological API.
+- **Manual Climate Input:** Daily climate parameters are entered interactively rather than retrieved from a live meteorological API.
+
+## Potential Improvements
+- Integrating GeoTools/Shapefile boundaries for true geographic output.
+- Connecting to a meteorological API (e.g., Open-Meteo) for automated daily climate input.
 
 ---
 
 ## Authors
 -**Badis Zammouri** — `badiszammouri2007@gmail.com`
 -**Mohamed Chandoul** — `mohamedchandoul71@gmail.com`
-
-
-
-```
-
-```
