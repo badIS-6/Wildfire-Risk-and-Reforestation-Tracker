@@ -1,5 +1,5 @@
 <p align="center">
-  <img width="500" height="409" src="https://github.com/user-attachments/assets/940a54b1-9493-44da-8601-958685286107" />
+  <img width="2100" height="1100" src="https://github.com/user-attachments/assets/940a54b1-9493-44da-8601-958685286107" />
 </p>
 
 # Wildfire Risk & Reforestation Tracker
