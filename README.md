@@ -87,8 +87,7 @@ One PDF report includes:
 <img width="682" height="967" alt="image" src="https://github.com/user-attachments/assets/4b569070-82a1-4e8e-bb3a-afc980f98cda" />
 <img width="682" height="967" alt="image" src="https://github.com/user-attachments/assets/fc0fbb62-69ef-4ef7-ad99-bf848d8eb776" />
 
-## Example Data Summary:
-<img width="755" height="731" alt="image" src="https://github.com/user-attachments/assets/818d5774-72fa-4334-972e-65c572a272b5" />
+
 
 
 ## Challenges
@@ -106,4 +105,5 @@ One PDF report includes:
 
 ## Authors
 -**Badis Zammouri** — `badiszammouri2007@gmail.com`
+
 -**Mohamed Chandoul** — `mohamedchandoul71@gmail.com`
