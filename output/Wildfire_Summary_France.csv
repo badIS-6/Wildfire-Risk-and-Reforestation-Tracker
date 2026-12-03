@@ -1,0 +1,14 @@
+area_id,region,country,zone_type,total_burned_ha,risk_score,risk_level,alert,details
+FRA.10_1,Nouvelle-Aquitaine,France,Forest Zone,264674.17,60.57,HIGH,true,Temp=22.0C;Hum=50.0%;Dry=3.5
+FRA.11_1,Occitanie,France,Forest Zone,72125.32,60.57,HIGH,true,Temp=22.0C;Hum=50.0%;Dry=3.5
+FRA.12_1,Pays de la Loire,France,Forest Zone,4937.15,60.57,HIGH,true,Temp=22.0C;Hum=50.0%;Dry=3.5
+FRA.13_1,Provence-Alpes-Côte d'Azur,France,Forest Zone,74336.31,60.57,HIGH,true,Temp=22.0C;Hum=50.0%;Dry=3.5
+FRA.1_1,Auvergne-Rhône-Alpes,France,Forest Zone,10024.57,60.57,HIGH,true,Temp=22.0C;Hum=50.0%;Dry=3.5
+FRA.2_1,Bourgogne-Franche-Comté,France,Forest Zone,39668.93,60.57,HIGH,true,Temp=22.0C;Hum=50.0%;Dry=3.5
+FRA.3_1,Bretagne,France,Forest Zone,3756.53,60.57,HIGH,true,Temp=22.0C;Hum=50.0%;Dry=3.5
+FRA.4_1,Centre-Val de Loire,France,Forest Zone,157795.59,60.57,HIGH,true,Temp=22.0C;Hum=50.0%;Dry=3.5
+FRA.5_1,Corse,France,Forest Zone,52612.85,60.57,HIGH,true,Temp=22.0C;Hum=50.0%;Dry=3.5
+FRA.6_1,Grand Est,France,Forest Zone,49972.55,60.57,HIGH,true,Temp=22.0C;Hum=50.0%;Dry=3.5
+FRA.7_1,Hauts-de-France,France,Forest Zone,18224.52,60.57,HIGH,true,Temp=22.0C;Hum=50.0%;Dry=3.5
+FRA.8_1,Île-de-France,France,Forest Zone,23204.60,60.57,HIGH,true,Temp=22.0C;Hum=50.0%;Dry=3.5
+FRA.9_1,Normandie,France,Forest Zone,40205.57,60.57,HIGH,true,Temp=22.0C;Hum=50.0%;Dry=3.5

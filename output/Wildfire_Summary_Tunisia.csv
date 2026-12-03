@@ -1,0 +1,25 @@
+area_id,region,country,zone_type,total_burned_ha,risk_score,risk_level,alert,details
+TUN.10_1,Kebili,Tunisia,Forest Zone,0.00,25.57,MODERATE,false,Temp=22.0C;Hum=50.0%;Dry=3.5
+TUN.11_1,Le Kef,Tunisia,Forest Zone,20843.36,60.57,HIGH,true,Temp=22.0C;Hum=50.0%;Dry=3.5
+TUN.12_1,Mahdia,Tunisia,Forest Zone,128.80,51.12,HIGH,true,Temp=22.0C;Hum=50.0%;Dry=3.5
+TUN.13_1,Manubah,Tunisia,Forest Zone,1073.29,60.57,HIGH,true,Temp=22.0C;Hum=50.0%;Dry=3.5
+TUN.14_1,Médenine,Tunisia,Forest Zone,0.00,25.57,MODERATE,false,Temp=22.0C;Hum=50.0%;Dry=3.5
+TUN.15_1,Monastir,Tunisia,Forest Zone,42.93,45.43,MODERATE,false,Temp=22.0C;Hum=50.0%;Dry=3.5
+TUN.16_1,Nabeul,Tunisia,Forest Zone,4829.82,60.57,HIGH,true,Temp=22.0C;Hum=50.0%;Dry=3.5
+TUN.17_1,Sfax,Tunisia,Forest Zone,85.86,49.01,MODERATE,false,Temp=22.0C;Hum=50.0%;Dry=3.5
+TUN.18_1,Sidi Bou Zid,Tunisia,Forest Zone,3348.68,60.57,HIGH,true,Temp=22.0C;Hum=50.0%;Dry=3.5
+TUN.19_1,Siliana,Tunisia,Forest Zone,16077.94,60.57,HIGH,true,Temp=22.0C;Hum=50.0%;Dry=3.5
+TUN.1_1,Ariana,Tunisia,Forest Zone,579.58,58.98,HIGH,true,Temp=22.0C;Hum=50.0%;Dry=3.5
+TUN.20_1,Sousse,Tunisia,Forest Zone,10518.28,60.57,HIGH,true,Temp=22.0C;Hum=50.0%;Dry=3.5
+TUN.21_1,Tataouine,Tunisia,Forest Zone,0.00,25.57,MODERATE,false,Temp=22.0C;Hum=50.0%;Dry=3.5
+TUN.22_1,Tozeur,Tunisia,Forest Zone,0.00,25.57,MODERATE,false,Temp=22.0C;Hum=50.0%;Dry=3.5
+TUN.23_1,Tunis,Tunisia,Forest Zone,0.00,25.57,MODERATE,false,Temp=22.0C;Hum=50.0%;Dry=3.5
+TUN.24_1,Zaghouan,Tunisia,Forest Zone,8929.80,60.57,HIGH,true,Temp=22.0C;Hum=50.0%;Dry=3.5
+TUN.2_1,Béja,Tunisia,Forest Zone,18782.64,60.57,HIGH,true,Temp=22.0C;Hum=50.0%;Dry=3.5
+TUN.3_1,Ben Arous (Tunis Sud),Tunisia,Forest Zone,1395.28,60.57,HIGH,true,Temp=22.0C;Hum=50.0%;Dry=3.5
+TUN.4_1,Bizerte,Tunisia,Forest Zone,33143.30,60.57,HIGH,true,Temp=22.0C;Hum=50.0%;Dry=3.5
+TUN.5_1,Gabès,Tunisia,Forest Zone,0.00,25.57,MODERATE,false,Temp=22.0C;Hum=50.0%;Dry=3.5
+TUN.6_1,Gafsa,Tunisia,Forest Zone,0.00,25.57,MODERATE,false,Temp=22.0C;Hum=50.0%;Dry=3.5
+TUN.7_1,Jendouba,Tunisia,Reforestation Zone,13265.91,98.51,EXTREME,true,Species=pine;Planted=2578;Survived=77;Survival=3.0%
+TUN.8_1,Kairouan,Tunisia,Forest Zone,2618.84,60.57,HIGH,true,Temp=22.0C;Hum=50.0%;Dry=3.5
+TUN.9_1,Kassérine,Tunisia,Forest Zone,30953.78,60.57,HIGH,true,Temp=22.0C;Hum=50.0%;Dry=3.5
