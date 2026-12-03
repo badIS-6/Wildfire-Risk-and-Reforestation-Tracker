@@ -6,8 +6,6 @@
 
 A zero-dependency Java SE command-line application for monitoring regional wildfire risk, triggering automated alerts, tracking post-fire reforestation campaigns, and generating visual PDF and CSV reports from satellite burned-area records.
 
-Developed as an Object-Oriented Design (OOD) final project at the **Manouba School of Engineering (MSE)**[cite: 241, 253].
-
 ---
 
 ## Overview & Purpose
