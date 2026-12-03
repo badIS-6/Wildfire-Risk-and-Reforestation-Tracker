@@ -1,5 +1,5 @@
 <p align="center">
-  <img width="2100" height="1100" src="https://github.com/user-attachments/assets/940a54b1-9493-44da-8601-958685286107" />
+  <img width="1100" height="400" src="https://github.com/user-attachments/assets/940a54b1-9493-44da-8601-958685286107" />
 </p>
 
 # Wildfire Risk & Reforestation Tracker
@@ -104,6 +104,6 @@ One PDF report includes:
 ---
 
 ## Authors
--**Badis Zammouri** — `badiszammouri2007@gmail.com`
+- **Badis Zammouri** — `badiszammouri2007@gmail.com`
 
--**Mohamed Chandoul** — `mohamedchandoul71@gmail.com`
+- **Mohamed Chandoul** — `mohamedchandoul71@gmail.com`
