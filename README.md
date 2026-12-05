@@ -29,7 +29,7 @@ The application reads exclusively from the `data/` directory:
 
 - **Wildfire Burned Area Dataset (`data/MCD64A1_burned_area_full_dataset_2002_2025.csv`):** Global monthly burned-area dataset covering 2002–2025 across 228 countries and 3610 administrative regions, sourced from the **Global Wildfire Information System (GWIS)** (https://gwis.jrc.ec.europa.eu).
 
-## Project File Structure
+## Project File Structure (IDE)
 
 ```text
 WildfireTracker/
