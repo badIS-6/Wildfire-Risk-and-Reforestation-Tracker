@@ -14,11 +14,10 @@
   <div id="loading-screen" class="loading-screen">
     <div class="loading-card">
       <div class="brand-mark">WR</div>
-      <p class="eyebrow">WILDFIRE MONITORING</p>
+      <p class="eyebrow"> </p>
       <h1>Wildfire Risk &amp;<br>Reforestation Tracker</h1>
-      <p class="muted">Load the satellite burned-area dataset to start a monitoring session.</p>
       <form id="start-form" class="start-form">
-        <label>Analyst full name<input id="analyst-name" name="analyst" required maxlength="100" placeholder="Enter your name"></label>
+        <label>Full name<input id="analyst-name" name="analyst" required maxlength="100" placeholder="Enter your name"></label>
         <label>Organization / department<input id="organization" name="organization" required maxlength="120" placeholder="Enter organization"></label>
         <label>Country name or ISO3 code<input id="country-filter" name="country" required value="Tunisia" placeholder="e.g. Tunisia or TUN"></label>
         <button class="button button-primary button-wide" type="submit" id="load-button">Load dataset and open tracker</button>
@@ -32,7 +31,6 @@
         <label class="file-label" for="dataset-file">Choose the existing ZIP or CSV file</label>
         <input id="dataset-file" type="file" accept=".zip,.csv,text/csv,application/zip">
       </div>
-      <p class="source-note">Source: MCD64A1 burned-area records, 2002–2025 · GWIS</p>
       <p id="load-error" class="error-text" role="alert"></p>
     </div>
   </div>
