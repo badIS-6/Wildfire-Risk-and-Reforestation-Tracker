@@ -1,0 +1,11 @@
+wildfire/api/WildfireController.class
+wildfire/ForestZone.class
+wildfire/Main.class
+wildfire/DatasetManager.class
+wildfire/PdfReportGenerator.class
+wildfire/ReforestationZone.class
+wildfire/RiskAssessable.class
+wildfire/InvalidDataException.class
+wildfire/api/ApiApplication.class
+wildfire/api/WildfireService.class
+wildfire/MonitoredArea.class

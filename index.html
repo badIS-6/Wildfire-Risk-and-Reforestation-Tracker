@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Wildfire Risk and Reforestation Tracker — regional fire-risk assessment, alerts, and recovery monitoring.">
+  <meta name="theme-color" content="#163b2b">
+  <title>Wildfire Risk &amp; Reforestation Tracker</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <div id="loading-screen" class="loading-screen">
+    <div class="loading-card">
+      <div class="brand-mark">WR</div>
+      <p class="eyebrow">WILDFIRE MONITORING</p>
+      <h1>Wildfire Risk &amp;<br>Reforestation Tracker</h1>
+      <p class="muted">Load the satellite burned-area dataset to start a monitoring session.</p>
+      <form id="start-form" class="start-form">
+        <label>Analyst full name<input id="analyst-name" name="analyst" required maxlength="100" placeholder="Enter your name"></label>
+        <label>Organization / department<input id="organization" name="organization" required maxlength="120" placeholder="Enter organization"></label>
+        <label>Country name or ISO3 code<input id="country-filter" name="country" required value="Tunisia" placeholder="e.g. Tunisia or TUN"></label>
+        <button class="button button-primary button-wide" type="submit" id="load-button">Load dataset and open tracker</button>
+      </form>
+      <div class="load-progress" id="load-progress" hidden>
+        <div class="progress-track"><span id="progress-fill"></span></div>
+        <p id="load-status" class="muted small">Preparing dataset…</p>
+      </div>
+      <div class="file-fallback">
+        <span>Dataset not loading?</span>
+        <label class="file-label" for="dataset-file">Choose the existing ZIP or CSV file</label>
+        <input id="dataset-file" type="file" accept=".zip,.csv,text/csv,application/zip">
+      </div>
+      <p class="source-note">Source: MCD64A1 burned-area records, 2002–2025 · GWIS</p>
+      <p id="load-error" class="error-text" role="alert"></p>
+    </div>
+  </div>
+
+  <div id="app-shell" class="app-shell" hidden>
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Tracker home">
+        <span class="brand-mark">WR</span>
+        <span><strong>Wildfire Tracker</strong><small>Risk &amp; recovery</small></span>
+      </a>
+      <div class="sidebar-label">WORKSPACE</div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-view="overview"><span class="nav-icon">▦</span>Overview</button>
+        <button class="nav-item" data-view="zones"><span class="nav-icon">⌖</span>Monitored zones</button>
+        <button class="nav-item" data-view="alerts"><span class="nav-icon">!</span>Critical alerts</button>
+        <button class="nav-item" data-view="reports"><span class="nav-icon">▤</span>Reports &amp; data</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="country-chip"><span class="status-dot"></span><span id="sidebar-country">No country loaded</span></div>
+        <a class="repo-link" href="https://github.com/badIS-6/Wildfire-Risk-and-Reforestation-Tracker" target="_blank" rel="noopener noreferrer">View source repository ↗</a>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div><p class="eyebrow" id="view-eyebrow">MONITORING WORKSPACE</p><h1 id="view-title">Overview</h1></div>
+        <div class="topbar-right">
+          <div class="analyst-chip"><span class="avatar" id="analyst-avatar">A</span><span><strong id="header-analyst">Analyst</strong><small id="header-organization">Organization</small></span></div>
+          <button class="button button-outline button-small" id="switch-country">Change country</button>
+        </div>
+      </header>
+
+      <div class="content-wrap">
+        <section class="view-panel active" id="view-overview">
+          <div class="page-intro"><div><h2 id="overview-country">Country overview</h2><p class="muted">Historical burned area, current risk assessment, and recovery activity.</p></div><span class="updated-label" id="dataset-label">MCD64A1 · 2002–2025</span></div>
+          <div class="metric-grid" id="metric-grid"></div>
+          <div class="dashboard-grid">
+            <article class="panel panel-wide"><div class="panel-heading"><div><h3>Annual burned area</h3><p class="muted">Aggregated across all monitored administrative regions</p></div><span class="unit-label">HECTARES</span></div><div id="yearly-chart" class="yearly-chart"></div></article>
+            <article class="panel"><div class="panel-heading"><div><h3>Risk distribution</h3><p class="muted">Based on current zone scores</p></div></div><div id="risk-distribution" class="risk-distribution"></div></article>
+            <article class="panel panel-wide"><div class="panel-heading"><div><h3>Highest burned-area regions</h3><p class="muted">Five regions with the largest cumulative burned area</p></div><button class="text-button" data-go="zones">All zones ↗</button></div><div id="top-regions" class="top-regions"></div></article>
+            <article class="panel"><div class="panel-heading"><div><h3>Current alerts</h3><p class="muted">High and extreme risk zones</p></div><button class="text-button" data-go="alerts">View all ↗</button></div><div id="alert-preview" class="alert-preview"></div></article>
+          </div>
+          <p class="footnote">Risk scores combine historical burned-area intensity with manually entered daily climate indicators. They are screening indicators, not a live forecast.</p>
+        </section>
+
+        <section class="view-panel" id="view-zones">
+          <div class="page-intro"><div><h2>Monitored zones</h2><p class="muted">Search, inspect, and manage forest and reforestation zones.</p></div><button class="button button-primary" id="add-zone-button">+ Add custom zone</button></div>
+          <div class="toolbar"><div class="search-box"><span>⌕</span><input id="zone-search" type="search" placeholder="Search by region or zone ID"></div><span class="result-count" id="zone-count"></span></div>
+          <div class="panel table-panel"><div class="table-scroll"><table><thead><tr><th>Region</th><th>Zone ID</th><th>Type</th><th>Burned area</th><th>Risk score</th><th>Status</th><th>Actions</th></tr></thead><tbody id="zone-table-body"></tbody></table></div><div class="empty-state" id="zone-empty" hidden>No zones match this search.</div></div>
+          <p class="footnote">Climate values for imported forest zones start at the same defaults as the Java application: 22°C, 50% humidity, and 3.5/10 vegetation dryness.</p>
+        </section>
+
+        <section class="view-panel" id="view-alerts">
+          <div class="page-intro"><div><h2>Critical wildfire alerts</h2><p class="muted">Zones with a calculated risk score of 50 or higher.</p></div><span class="updated-label">HIGH + EXTREME</span></div>
+          <div class="alert-summary" id="alert-summary"></div><div class="alert-list" id="alert-list"></div>
+        </section>
+
+        <section class="view-panel" id="view-reports">
+          <div class="page-intro"><div><h2>Reports &amp; data exports</h2><p class="muted">Generate the two-page visual report and download the current zone summary.</p></div></div>
+          <div class="report-grid">
+            <article class="panel report-card"><div class="report-icon">PDF</div><h3>Wildfire assessment report</h3><p class="muted">Two-page PDF containing key indicators, a regional risk cartogram, the annual burned-area trend, land-cover totals, alerts, and reforestation status.</p><button class="button button-primary" id="export-pdf">Generate PDF report</button></article>
+            <article class="panel report-card"><div class="report-icon report-icon-csv">CSV</div><h3>Zone summary dataset</h3><p class="muted">One row per monitored zone with burned area, risk score, risk level, alert status, and zone-specific details.</p><button class="button button-outline" id="export-csv">Download summary CSV</button></article>
+          </div>
+          <div class="panel data-info"><h3>Dataset and method</h3><div class="info-grid">
+            <div><span class="info-label">Source dataset</span><strong>MCD64A1 burned area</strong><small>2002–2025 · GWIS</small></div>
+            <div><span class="info-label">Loaded country</span><strong id="report-country">—</strong><small>Filtered by country name or ISO3 code</small></div>
+            <div><span class="info-label">Risk thresholds</span><strong>25 / 50 / 75</strong><small>Moderate / High / Extreme</small></div>
+            <div><span class="info-label">Spatial display</span><strong>Risk cartogram</strong><small>Not geographic boundaries</small></div>
+          </div></div>
+          <p class="footnote">The cartogram arranges regions as colored tiles because the source CSV contains administrative names and codes, not boundary geometries. Climate indicators remain manually entered, matching the original program.</p>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modal-backdrop" hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-heading"><div><p class="eyebrow">ZONE MANAGEMENT</p><h2 id="modal-title">Edit zone</h2></div><button class="icon-button" id="modal-close" aria-label="Close">×</button></div>
+    <div id="modal-content"></div>
+  </section></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
